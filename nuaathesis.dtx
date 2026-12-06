@@ -1042,9 +1042,7 @@ and the derived files           nuaathesis.ins,
     \PassOptionsToClass{zihao=5,linespread=1.5873}{ctexbook}
   \fi
   \PassOptionsToClass{a4paper,scheme=chinese,space=auto,UTF8}{ctexbook}
-  \ifx\nuaa@fontset\@empty\relax
-    \PassOptionsToClass{fontset=\nuaa@fontset}{ctexbook}
-  \fi
+  \ifdefempty{\nuaa@fontset}{}{\PassOptionsToClass{fontset=\nuaa@fontset}{ctexbook}}
   \LoadClass{ctexbook}
 %    \end{macrocode}
 % 利用 \CTeX 提供接口，将图表清单里 chapter 之间的空隙修改为0
@@ -1136,9 +1134,7 @@ and the derived files           nuaathesis.ins,
     \PassOptionsToPackage{zihao=5,linespread=1.5873}{ctex}
   \fi
   \PassOptionsToPackage{scheme=plain}{ctex}
-  \ifx\nuaa@fontset\@empty\relax
-    \PassOptionsToPackage{fontset=\nuaa@fontset}{ctex}
-  \fi
+  \ifdefempty{\nuaa@fontset}{}{\PassOptionsToPackage{fontset=\nuaa@fontset}{ctex}}
   \RequirePackage{ctex}
 %    \end{macrocode}
 %
