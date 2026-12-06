@@ -1315,6 +1315,12 @@ and the derived files           nuaathesis.ins,
 }
 \renewcommand{\appendix}{
   \nuaa@appendix
+  % 从文后部分进入硕博附录时恢复章节编号，页码继续编排。
+  \if@backmatter
+    \ifnuaa@bachelor\else
+      \@mainmattertrue
+    \fi
+  \fi
   \@frontmatterfalse
   \@backmatterfalse
   \nuaa@mainmatterfalse
