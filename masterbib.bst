@@ -955,7 +955,10 @@ FUNCTION {inproceedings}
     { format.in.ed.booktitle "booktitle" output.noperiodcheck
       format.bvolume output
       %format.number.series output
-      organization output
+      organization field.or.null publisher field.or.null =
+        'skip$
+        { organization output }
+      if$
       format.address.publisher output
       format.proceedings.year.pages output
     }
