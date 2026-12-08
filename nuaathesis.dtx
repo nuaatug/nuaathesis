@@ -69,7 +69,7 @@ and the derived files           nuaathesis.ins,
 \fi
 %</internal>
 %<*driver>
-\ProvidesFile{nuaathesis.drv}[2021/05/16 v2.3 NUAA thesis template]
+\ProvidesFile{nuaathesis.drv}[2026/12/08 v2027.0 NUAA thesis template]
 \documentclass{ltxdoc}
 \usepackage{dtx-style}
 \EnableCrossrefs
@@ -269,9 +269,11 @@ and the derived files           nuaathesis.ins,
 %
 % \DescribeOption{type=}
 % 本科生指定文档是毕业论文 \option{paper} 或者是毕业设计 \option{design}。
+% 专业博士可同时指定 \option{degree=doctor}、\option{zhuanshuo} 和
+% \option{type=practice}，生成专业学位博士实践成果。中文示例会加入参考评价标准、自评表和创新性成果。
 %
 % \DescribeOption{zhuanshuo}
-% 专业学位选项，默认不启用。用于中文封面和页眉，专硕封面可填写行业导师。
+% 专业学位选项，默认不启用。用于中文封面和页眉，专硕、专博封面可填写行业导师。
 % \sout{（因为想不出合适的英文翻译，所以就用拼音了）}
 %
 % \DescribeOption{blindtrail}
@@ -345,7 +347,7 @@ and the derived files           nuaathesis.ins,
 %
 % \DescribeOption{classid=} 班号；
 %
-% \DescribeOption{industrialadvisers=} 本科封面的企业导师，也可用于专硕封面的行业导师；
+% \DescribeOption{industrialadvisers=} 本科封面的企业导师，或专硕、专博封面的行业导师；
 %
 % \textbf{硕/博士}还支持以下参数：
 %
@@ -625,7 +627,7 @@ and the derived files           nuaathesis.ins,
 %<cls>\NeedsTeXFormat{LaTeX2e}
 %<cls>\ProvidesClass{nuaathesis}
 %<cfg>\ProvidesFile{nuaathesis.cfg}
-%<cls|cfg>[2021/05/16 v2.3 NUAA Thesis Template]
+%<cls|cfg>[2026/12/08 v2027.0 NUAA Thesis Template]
 %    \end{macrocode}
 % \subsection{配置文件}
 % \changes{v2.1}{2018/06/01}{修改了配置文件作用，不再存放常量，加载顺序改为开头，默认内容为空。}
@@ -652,6 +654,7 @@ and the derived files           nuaathesis.ins,
 \newcommand\nuaa@label@majortype@xueshu{学术学位}
 \newcommand\nuaa@label@worktype@master{硕士学位论文}
 \newcommand\nuaa@label@worktype@doctor{博士学位论文}
+\newcommand\nuaa@label@worktype@practice{博士实践成果}
 \newcommand\nuaa@label@thesisnum{编号}
 \newcommand\nuaa@label@title{题\quad 目}
 \newcommand\nuaa@label@teamname{团队名称}
@@ -674,6 +677,7 @@ and the derived files           nuaathesis.ins,
 \newcommand\nuaa@labelEn@graduateschool{The Graduate School}
 \newcommand\nuaa@labelEn@thesis@doctor{Dissertation}
 \newcommand\nuaa@labelEn@thesis@master{Thesis}
+\newcommand\nuaa@labelEn@thesis@practice{Practical Achievement}
 %    \end{macrocode}
 % 摘要页用到的字符串：
 %    \begin{macrocode}
@@ -717,6 +721,7 @@ and the derived files           nuaathesis.ins,
 % 使用 \pkg{kvoptions} 来处理传给本文档类的参数。
 %    \begin{macrocode}
 \RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
 \SetupKeyvalOptions{
   family=nuaa,
   prefix=nuaa@,
@@ -731,7 +736,7 @@ and the derived files           nuaathesis.ins,
 \define@key{nuaa}{degree}{
   \expandafter\csname nuaa@#1true\endcsname}
 %    \end{macrocode}
-% 定义硕士类别（专硕）
+% 定义专业学位选项。
 %    \begin{macrocode}
 \DeclareBoolOption[false]{zhuanshuo}
 %    \end{macrocode}
@@ -747,10 +752,11 @@ and the derived files           nuaathesis.ins,
 \define@key{nuaa}{lang}{
   \expandafter\csname nuaa@lang@#1true\endcsname}
 %    \end{macrocode}
-% 定义文档类型是毕业论文还是毕业设计。
+% 定义文档类型。
 %    \begin{macrocode}
 \newif\ifnuaa@worktype@paper  \nuaa@worktype@paperfalse
 \newif\ifnuaa@worktype@design \nuaa@worktype@designfalse
+\newif\ifnuaa@worktype@practice \nuaa@worktype@practicefalse
 \define@key{nuaa}{type}{
   \expandafter\csname nuaa@worktype@#1true\endcsname}
 %    \end{macrocode}
@@ -791,16 +797,27 @@ and the derived files           nuaathesis.ins,
     degree=[bachelor|master|doctor]}
 \fi\fi\fi
 %    \end{macrocode}
-% 本科生必须指定文档类型；硕士、博士默认为论文，且必须选择论文。
+% 硕博默认为学位论文，专业博士也可提交实践成果。
 %    \begin{macrocode}
 \ifnuaa@bachelor
 \else
   \ifnuaa@worktype@design
     \ClassError{nuaathesis}{You should submit paper instead of design}
-  \else
-    \nuaa@worktype@papertrue
   \fi
+  \ifnuaa@worktype@practice\else\nuaa@worktype@papertrue\fi
 \fi
+\ifboolexpr{bool {nuaa@worktype@practice} and
+  (not bool {nuaa@doctor} or not bool {nuaa@zhuanshuo})}
+  {\ClassError{nuaathesis}{type=practice requires degree=doctor and zhuanshuo}
+    {Select the professional doctoral degree or omit type=practice.}}
+  {}
+%    \end{macrocode}
+% \DescribeMacro{\nuaaifdoctor}
+% \DescribeMacro{\nuaaifpractice}
+% 根据学位或文档类型选择两个参数中的一个，可用于示例内容的切换。
+%    \begin{macrocode}
+\newcommand\nuaaifdoctor{\ifbool{nuaa@doctor}}
+\newcommand\nuaaifpractice{\ifbool{nuaa@worktype@practice}}
 %    \end{macrocode}
 % 默认论文的主语言是中文。
 %    \begin{macrocode}
@@ -825,11 +842,8 @@ and the derived files           nuaathesis.ins,
 % 根据学位类型，定义论文英文类型名。
 %    \begin{macrocode}
 \newcommand\nuaa@labelEn@thesis{%
-  \ifnuaa@master%
-    \nuaa@labelEn@thesis@master%
-  \else%
-    \nuaa@labelEn@thesis@doctor%
-  \fi%
+  \nuaaifpractice{\nuaa@labelEn@thesis@practice}{%
+    \nuaaifdoctor{\nuaa@labelEn@thesis@doctor}{\nuaa@labelEn@thesis@master}}%
 }
 %    \end{macrocode}
 % 根据文档类型，设置文档的学位名称。
@@ -851,7 +865,7 @@ and the derived files           nuaathesis.ins,
     \ifnuaa@master%
       \nuaa@label@worktype@master%
     \else%
-      \nuaa@label@worktype@doctor%
+      \nuaaifpractice{\nuaa@label@worktype@practice}{\nuaa@label@worktype@doctor}%
     \fi%
   \fi%
 }
@@ -942,7 +956,7 @@ and the derived files           nuaathesis.ins,
   \nuaa@define@list@sec{value@advisers}{\linebreak}
 \fi
 \nuaa@define@list@sec{value@industrialadvisers}{、}
-\ifnuaa@master
+\ifnuaa@bachelor\else
   \ifnuaa@zhuanshuo
     % 盲审时保留空值，避免把未填写的可选字段当作已有导师。
     \define@key{nuaa@value}{industrialadvisers}{%
@@ -982,7 +996,6 @@ and the derived files           nuaathesis.ins,
 %
 % 摘要页
 %    \begin{macrocode}
-\RequirePackage{etoolbox}
 \RequirePackage{environ}
 \newcommand{\nuaa@@abstract}[1]{\long\gdef\nuaa@abstract{#1}}
 \newenvironment{abstract}{\Collect@Body\nuaa@@abstract}{}
@@ -1207,7 +1220,6 @@ and the derived files           nuaathesis.ins,
 \RequirePackage{graphicx}  % 图
 \RequirePackage{pdfpages}  % 外部 PDF 页面（承诺书替换）
 \RequirePackage{array}
-\RequirePackage{tabu}
 \RequirePackage{booktabs}  % toprule, etc
 \RequirePackage{multicol}
 \RequirePackage{caption}   % DeclareCaptionFont
@@ -2354,12 +2366,10 @@ and the derived files           nuaathesis.ins,
     \nuaa@label@researchfield & \nuaa@value@researchfield \\
 \fi
     \nuaa@label@adviser & \nuaa@value@advisers \\
-    \ifnuaa@master
-      \ifnuaa@zhuanshuo
-        \ifdefempty{\nuaa@value@industrialadvisers}{}{%
-          \nuaa@label@industrialadviser & \nuaa@value@industrialadvisers \\}
-      \fi
-    \fi
+    \ifboolexpr{bool {nuaa@zhuanshuo} and (bool {nuaa@worktype@practice} or
+      not test {\ifdefempty{\nuaa@value@industrialadvisers}})}
+      {\nuaa@label@industrialadviser & \nuaa@value@industrialadvisers \\}
+      {}
   \end{tabular}
   \end{center}
   \vspace{\stretch{3}}
@@ -2429,6 +2439,8 @@ and the derived files           nuaathesis.ins,
 % \begin{macro}{\nuaa@make@declare@master}
 % 与本科类似，需要保证在非中文环境下，保持本页中文排版格式。
 %    \begin{macrocode}
+\newcommand\nuaa@declare@short{\nuaaifpractice{成果}{论文}}
+\newcommand\nuaa@declare@full{\nuaaifpractice{实践成果}{学位论文}}
 \newcommand\nuaa@make@declare@master{
   \cleardoublepage
 
@@ -2444,7 +2456,7 @@ and the derived files           nuaathesis.ins,
   \setlength\parindent{2\ccwd}
 
   本人声明所呈交的\nuaa@worktypecn 是本人在导师指导下进行的研究工作及取得的研究成果。
-  除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果，
+  除了文中特别加以标注和致谢的地方外，\nuaa@declare@short 中不包含其他人已经发表或撰写过的研究成果，
   也不包含为获得\secretize{\nuaa@label@nuaa} 或其他教育机构的学位或证书而使用过的材料。
 
   \endgroup
@@ -2467,11 +2479,11 @@ and the derived files           nuaathesis.ins,
   \linespread{1.0}\rmfamily\songti\fontsize{16bp}{30bp}\selectfont
   \setlength\parindent{2\ccwd}
 
-  本人完全了解\secretize{\nuaa@label@nuaa} 有关保留、使用学位论文的规定，
-  即学校有权保留并向国家有关部门或机构送交论文的复印件和电子版，
-  允许论文被查阅和借阅。
-  本人授权\secretize{\nuaa@label@nuaa} 可以将本学位论文的全部内容编入有关数据库进行检索，
-  可以采用影印、缩印或扫描等复制手段保存、汇编学位论文。
+  本人完全了解\secretize{\nuaa@label@nuaa} 有关保留、使用\nuaa@declare@full 的规定，
+  即学校有权保留并向国家有关部门或机构送交\nuaa@declare@short 的复印件和电子版，
+  允许\nuaa@declare@short 被查阅和借阅。
+  本人授权\secretize{\nuaa@label@nuaa} 可以将本\nuaa@declare@full 的全部内容编入有关数据库进行检索，
+  可以采用影印、缩印或扫描等复制手段保存、汇编\nuaa@declare@full。
 
   \endgroup
 

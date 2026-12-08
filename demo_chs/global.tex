@@ -20,7 +20,7 @@
 
 % 设置基本文档信息，\linebreak 前面不要有空格，否则在无需换行的场合，中文之间的空格无法消除
 \nuaaset{
-  thesisid = {1028704 18-S000},   % 论文编号
+  thesisid = {1028704 18-\nuaaifdoctor{B}{S}000}, % 论文编号
   title = {\nuaathesis{} 快速上手\linebreak 示例文档},
   author = {nuaatug},
   college = {\TeX{} 学院},
@@ -31,7 +31,7 @@
   major = {\LaTeX{} 科学与技术},
   studentid = {131810299},
   classid = {应用技术},           % 班级的名称
-  industrialadvisers = {Jack Ma}, % 企业导师，若无请删除或注释本行
+  industrialadvisers = {Jack Ma}, % 本科企业导师或专业学位行业导师，若无请删除或注释本行
   % 硕/博士
   majorsubject = {\LaTeX},
   researchfield = {\LaTeX 排版},
@@ -45,26 +45,40 @@
   college = {College of \TeX},
   majorsubject = {\LaTeX{} Typesetting},
   advisers = {Prof.~Donald Knuth, tex.se users},
-  degreefull = {Master of Art and Engineering},
+  degreefull = {\nuaaifdoctor{Doctor of Engineering}{Master of Art and Engineering}},
   % applydate = {June, 8012}
 }
 
 % 摘要
 \begin{abstract}
+\nuaaifpractice{%
+在此概述实践工作的工程背景、目标、方法、主要结果和创新点。
+
+说明成果在工程中的应用及其实践价值。
+}{%
 本文介绍如何使用\nuaathesis{} 文档类撰写南京航空航天大学学位论文。
 
 首先介绍如何获取并编译本文档，然后展示论文部件的实例，最后列举部分常用宏包的使用方法。
+}
 \end{abstract}
-\keywords{学位论文, 模板, \nuaathesis}
+\nuaaifpractice{\keywords{工程实践, 方案设计, 试验验证, 工程应用, 实践成果}}%
+  {\keywords{学位论文, 模板, \nuaathesis}}
 
 \begin{abstractEn}
+\nuaaifpractice{%
+Summarize the engineering context, objectives, methods, main results, and original contributions.
+
+Describe the engineering application and practical value of the results.
+}{%
 This document introduces \nuaathesis, the \LaTeX{} document class for NUAA Thesis.
 
 First, we show how to get the source code and compile this document.
 Then we provide snippets for figures, tables, equations, etc.
 Finally we enforce some usage patterns.
+}
 \end{abstractEn}
-\keywordsEn{NUAA thesis, document class, space is accepted here}
+\nuaaifpractice{\keywordsEn{engineering practice, design, experimental validation, engineering application, practical achievement}}%
+  {\keywordsEn{NUAA thesis, document class, space is accepted here}}
 
 
 % 请按自己的论文排版需求，随意修改以下全局设置
@@ -80,6 +94,7 @@ Finally we enforce some usage patterns.
 }
 \usepackage{ifthen}
 \usepackage{longtable}
+\usepackage{tabularx}
 \usepackage{siunitx}
 \usepackage{listings}
 \usepackage{multirow}

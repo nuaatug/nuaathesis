@@ -2,7 +2,8 @@
 
 \chapter*{Notations}
 
-\noindent\begin{tabu} to \textwidth {|X[l]|p{4.5cm}|X[l]|p{4.5cm}|}\hline
+\noindent\begin{tabularx}{\textwidth}{|*{2}{>{\raggedright\arraybackslash}X|p{4.5cm}|}}
+\hline
 $A, A_0$ & 状态方程矩阵 & $e$ & 误差绝对值 \\ \hline
 $a$ & 重心到前轴的距离 & $e_i$ & 误差变化率 \\ \hline
 $a_0, a_1, a_2, a_3$ & 多项式系数 & $F(\omega)$ & 多项式 \\ \hline
@@ -20,13 +21,16 @@ $B_{w1}, B_{w2}$ & 状态方程矩阵 & $H$ & 汽车重心高度 \\ \hline
 $b$ & 重心到后轴的距离 & $H(j \omega)$ & 频响函数 \\ \hline
 $b_0, b_1, b_2, b_3$ & 多项式系数 & $h$ & 汽车重心到侧倾中心的距离 \\ \hline
 $b_m$ &电机阻尼比系数 & $h_r$ & 汽车侧倾中心高度 \\ \hline
-\end{tabu}
+\end{tabularx}
 
 \chapter*{Abbreviations}
 
-\noindent\begin{tabu} to \textwidth {|X[1,c]|X[4,c]|}\hline
+\noindent\begin{tabularx}{\textwidth}{%
+  |>{\hsize=.4\hsize\linewidth=\hsize\centering\arraybackslash}X%
+  |>{\hsize=1.6\hsize\linewidth=\hsize\centering\arraybackslash}X|}
+\hline
 Abbreviation & Full Form \\ \hline
 WSN & Wireless Sensor Networks \\ \hline
 CAM & Center Angle Method \\ \hline
 LEACH & Low-Energy Adaptive Clustering Hierarchy \\ \hline
-\end{tabu}
+\end{tabularx}

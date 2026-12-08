@@ -106,8 +106,7 @@
 
 \section{表格}
 
-由于封面页，本模板预先加载了 \pkg{array} 和 \pkg{tabu}，如果需要其他表格的宏包，
-请自行加载。
+模板加载了 \pkg{array}，本示例还在 \texttt{global.tex} 中加载了 \pkg{tabularx} 和 \pkg{longtable}。
 
 如果需要插入一个简易的表格，可以只使用 \env{tabular} 环境，如\autoref{tab:city}。
 \begin{table}[htb]
@@ -124,19 +123,17 @@
   \end{tabular}
 \end{table}
 
-也可以使用 \env{tabu} 环境，它可以更灵活地设置列宽，但它有一些 bug，如\autoref{tab:tabu}。
+需要控制表格总宽度时，可用 \env{tabularx}，如\autoref{tab:tabularx}。
 \begin{table}[htb]
-  \caption{\env{tabu} 注意事项 \label{tab:tabu}}
-  \begin{tabu} to .9\textwidth {XX[2]<{\strut}} \toprule
-    默认列 & 有修正的列 \\ \midrule
-    \env{tabu} 的 bug? \par This line is BAD & 注意左侧最后一行后的垂直空格 \\ \midrule
-    注意对比最后一行 &
-      bug 会影响多行的 \env{tabu} 表格 \par
-      bug 的修正方法是在段落后面加 \cs{strut} \par
-      This line is Good \\ \midrule
-    垂直居中没效果 & 改用 \env{tabular} \\ \midrule
-    与新版 \pkg{array} 不兼容 & 谨慎使用，切勿用 \texttt{tabu spread} \\ \bottomrule
-  \end{tabu}
+  \centering
+  \caption{按总宽度排版的表格\label{tab:tabularx}}
+  \begin{tabularx}{.9\textwidth}{lX}
+    \toprule
+    列类型 & 列宽 \\ \midrule
+    \texttt{l} & 按本列内容的自然宽度排版。 \\
+    \texttt{X} & 占用表格的剩余宽度，内容可以自动换行。 \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
 如果需要对某一列的小数点对齐，或者带有单位，或者需要做四舍五入的处理，可以尝试配合 \pkg{siunitx} 一起使用。
@@ -180,7 +177,7 @@
   \end{tabular}
 \end{table}
 
-如果表格内容很多，导致无法放在一页内的话，需要用 \env{longtable} 或 \env{longtabu} 进行分页。
+如果表格内容很多，导致无法放在一页内的话，可用 \env{longtable} 进行分页。
 \autoref{tab:performance} 是来自 \cquthesis{} 的一个长表格的例子。
 
 \begin{longtable}[c]{c*{6}{r}}
