@@ -1,7 +1,8 @@
 \documentclass[
   lang=cn,
-  degree=master,
+  degree=master, % 改为 doctor 可切换为专博
   zhuanshuo,
+  % type=practice, % degree=doctor 时可选择实践成果
   % blindtrail,
   openany,oneside
   % openright,blankleft,twoside
@@ -15,37 +16,43 @@
 \begin{document}
 
 \makecover
+\nuaaifpractice{\input{content/practice-frontmatter}}{}
 \makedeclare
 \frontmatter
 \makeabstract
 % 如果需要调整目录层级数量的话，取消下一行注释，数字含义: 0=chapter, 1=section, 2=subsection
 % \setcounter{tocdepth}{1}
-\expandafter\nuaatableofcontents
-\expandafter\nuaalistoffigurestables
-\include{content/abbr}
+\nuaatableofcontents
+\nuaaifpractice{}{%
+  \nuaalistoffigurestables
+  \include{content/abbr}
+}
 
 \mainmatter
 
-\include{content/start}
-\include{content/highlight}
-\include{content/theorem2}
-\include{content/demo}
+\nuaaifpractice{\include{content/practice-body}}{%
+  \include{content/start}
+  \include{content/highlight}
+  \include{content/theorem2}
+  \include{content/demo}
 
-\chapter{结论}
-% 在此填写结论。
+  \chapter{结论}
+  % 在此填写结论。
+}
 
 \backmatter
+\nuaaifpractice{\include{content/backmatter}}{}
 % 如果参考文献使用 biber
 \bibliographystyle{masterbib}   % 参考文献的样式
 \bibliography{bib/sample}   % 参考文献，即 bib/sample.bib 文件（纯文本）
 % 如果打算手写参考文献
-\include{content/manref}
+\nuaaifpractice{}{\include{content/manref}}
 
 \include{content/acknowledge}
-\include{content/backmatter}
+\nuaaifpractice{}{\include{content/backmatter}}
 
 \appendix
 % 如果需要附录的话，在这里 include
-\include{content/ex_postscript}
+\nuaaifpractice{\chapter{支撑材料}}{\include{content/ex_postscript}}
 
 \end{document}

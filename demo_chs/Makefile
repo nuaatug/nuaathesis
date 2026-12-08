@@ -2,7 +2,7 @@
 all: bachelor.pdf master.pdf master-SZ.pdf
 
 %.pdf: %.tex prepare
-	-latexmk -xelatex -f -interaction=nonstopmode $(basename $@)
+	latexmk -xelatex -interaction=nonstopmode -halt-on-error $(basename $@)
 
 nuaathesis.cls: ../nuaathesis.cls
 	cp ../nuaathesis.cls .

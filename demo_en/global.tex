@@ -16,7 +16,7 @@
   researchfield = {轮子制造},
   libraryclassid = {H319},        % 中图分类号
   subjectclassid = {050211},      % 学科分类号
-  thesisid = {1028712 16-S022},   % 论文编号
+  thesisid = {1028712 16-\nuaaifdoctor{B}{S}022}, % 论文编号
   % promisepdf = {promise.pdf},   % 承诺书 PDF 路径（留空或删除则自动生成承诺页）
 }
 
@@ -27,7 +27,7 @@
   college = {College of \TeX},
   majorsubject = {Programming and Typesetting},
   advisers = {Professor~Knuth},
-  degreefull = {Master of Arts},
+  degreefull = {\nuaaifdoctor{Doctor of Engineering}{Master of Arts}},
   % applydate = {March, 8012}
 }
 
@@ -65,6 +65,7 @@ This document only focuses on English-specific features.
 \pgfplotsset{compat=1.16}
 \usepackage{ifthen}
 \usepackage{longtable}
+\usepackage{tabularx}
 \usepackage{siunitx}
 \usepackage{listings}
 \usepackage{multirow}
