@@ -271,7 +271,7 @@ and the derived files           nuaathesis.ins,
 % 本科生指定文档是毕业论文 \option{paper} 或者是毕业设计 \option{design}。
 %
 % \DescribeOption{zhuanshuo}
-% 专硕，只会影响封面中的两个字段，默认不启用。
+% 专业学位选项，默认不启用。用于中文封面和页眉，专硕封面可填写行业导师。
 % \sout{（因为想不出合适的英文翻译，所以就用拼音了）}
 %
 % \DescribeOption{blindtrail}
@@ -345,7 +345,7 @@ and the derived files           nuaathesis.ins,
 %
 % \DescribeOption{classid=} 班号；
 %
-% \DescribeOption{industrialadvisers=} 企业导师；
+% \DescribeOption{industrialadvisers=} 本科封面的企业导师，也可用于专硕封面的行业导师；
 %
 % \textbf{硕/博士}还支持以下参数：
 %
@@ -662,7 +662,8 @@ and the derived files           nuaathesis.ins,
 \newcommand\nuaa@label@major{专\hfill 业}
 \newcommand\nuaa@label@classid{班\hfill 级}
 \newcommand\nuaa@label@adviser{指\hfill 导\hfill 教\hfill 师}
-\newcommand\nuaa@label@industrialadviser{企\hfill 业\hfill 导\hfill 师}
+\newcommand\nuaa@label@industrialadviser{%
+  \ifnuaa@bachelor 企\else 行\fi\hfill 业\hfill 导\hfill 师}
 \newcommand\nuaa@label@researchername{研究生姓名}
 \newcommand\nuaa@label@majorsubject{学\hfill 科\hfill 专\hfill 业}
 \newcommand\nuaa@label@researchfield{研\hfill 究\hfill 方\hfill 向}
@@ -937,10 +938,16 @@ and the derived files           nuaathesis.ins,
 \nuaa@define{value@applydate}
 \ifnuaa@bachelor
   \nuaa@define@list@sec{value@advisers}{、}
-  \nuaa@define@list@sec{value@industrialadvisers}{、}
 \else
   \nuaa@define@list@sec{value@advisers}{\linebreak}
-  \nuaa@define@list@sec{value@industrialadvisers}{、}
+\fi
+\nuaa@define@list@sec{value@industrialadvisers}{、}
+\ifnuaa@master
+  \ifnuaa@zhuanshuo
+    % 盲审时保留空值，避免把未填写的可选字段当作已有导师。
+    \define@key{nuaa@value}{industrialadvisers}{%
+      \ifblank{#1}{}{\value@industrialadvisers{#1}}}
+  \fi
 \fi
   \nuaa@define@sec{value@major}
   \nuaa@define@sec{value@studentid}
@@ -1042,9 +1049,7 @@ and the derived files           nuaathesis.ins,
     \PassOptionsToClass{zihao=5,linespread=1.5873}{ctexbook}
   \fi
   \PassOptionsToClass{a4paper,scheme=chinese,space=auto,UTF8}{ctexbook}
-  \ifx\nuaa@fontset\@empty\relax
-    \PassOptionsToClass{fontset=\nuaa@fontset}{ctexbook}
-  \fi
+  \ifdefempty{\nuaa@fontset}{}{\PassOptionsToClass{fontset=\nuaa@fontset}{ctexbook}}
   \LoadClass{ctexbook}
 %    \end{macrocode}
 % 利用 \CTeX 提供接口，将图表清单里 chapter 之间的空隙修改为0
@@ -1136,9 +1141,7 @@ and the derived files           nuaathesis.ins,
     \PassOptionsToPackage{zihao=5,linespread=1.5873}{ctex}
   \fi
   \PassOptionsToPackage{scheme=plain}{ctex}
-  \ifx\nuaa@fontset\@empty\relax
-    \PassOptionsToPackage{fontset=\nuaa@fontset}{ctex}
-  \fi
+  \ifdefempty{\nuaa@fontset}{}{\PassOptionsToPackage{fontset=\nuaa@fontset}{ctex}}
   \RequirePackage{ctex}
 %    \end{macrocode}
 %
@@ -1312,6 +1315,12 @@ and the derived files           nuaathesis.ins,
 }
 \renewcommand{\appendix}{
   \nuaa@appendix
+  % 从文后部分进入硕博附录时恢复章节编号，页码继续编排。
+  \if@backmatter
+    \ifnuaa@bachelor\else
+      \@mainmattertrue
+    \fi
+  \fi
   \@frontmatterfalse
   \@backmatterfalse
   \nuaa@mainmatterfalse
@@ -2345,6 +2354,12 @@ and the derived files           nuaathesis.ins,
     \nuaa@label@researchfield & \nuaa@value@researchfield \\
 \fi
     \nuaa@label@adviser & \nuaa@value@advisers \\
+    \ifnuaa@master
+      \ifnuaa@zhuanshuo
+        \ifdefempty{\nuaa@value@industrialadvisers}{}{%
+          \nuaa@label@industrialadviser & \nuaa@value@industrialadvisers \\}
+      \fi
+    \fi
   \end{tabular}
   \end{center}
   \vspace{\stretch{3}}
@@ -2509,7 +2524,7 @@ and the derived files           nuaathesis.ins,
     \clearpage
   \fi
 
-  \chapter*{\textrm{\nuaa@textbf{\nuaa@labelEn@ABSTRACT}}}
+  \chapter*{\textrm{\fontsize{14bp}{20bp}\selectfont\nuaa@textbf{\nuaa@labelEn@ABSTRACT}}}
 
   \begingroup
     \setlength\parindent{1em}

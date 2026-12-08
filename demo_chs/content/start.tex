@@ -1,5 +1,5 @@
 % 本文件是示例论文的一部分
-% 论文的主文件位于上级目录的 `bachelor.tex` 或 `master.tex`
+% 论文的主文件位于上级目录，分别为本科 bachelor.tex、学硕 master.tex 和专硕 master-SZ.tex。
 
 \chapter{快速上手}
 
@@ -16,8 +16,7 @@
 由于本模板使用了大量宏包，因此对 \LaTeX 环境有不少要求。
 推荐使用以下打 \ding{51} 的 \LaTeX 发行版：
 \begin{itemize}
-\item[\ding{51}]\TeX~Live 请安装以下 collection：langchinese, latexextra, science, pictures, fontsextra；\\
-如果觉得安装体积太大的话，可以看 \texttt{.ci/texlive.pkgs} 列出的所需宏包；
+\item[\ding{51}]\TeX~Live 请安装 langchinese、latexextra、science、pictures 和 fontsextra 宏包集合。
 \item[\ding{51}]MiK\TeX 请祈祷国内的镜像服务器不抽风；如果它抽风了，建议隔天再试； \\
 因为 MiK\TeX{} 能自动下载安装宏包，非常推荐 Windows 用户使用。
 \item[\ding{53}]CTeX (\url{http://www.ctex.org/}) 不推荐，可能宏包缺失、版本过旧导致无法编译。
@@ -32,31 +31,33 @@
 
 \section{使用模板}
 
-论文写作时，请确认\textbf{论文的目录}下有以下文件：
+论文写作时，请检查以下文件和目录。
 \begin{itemize}
   \item \verb|nuaathesis.cls| 文档模板；
-  \item \verb|nuaathesis.bst| 参考文献格式（如果使用 biber 来生成参考文献的话）；
-  \item \verb|logo/| 文件夹，内含一些图标；
+  \item BibTeX 参考文献样式，本科使用 \verb|bachelorbib.bst|，学硕和专硕使用 \verb|masterbib.bst|。
+  \item \verb|logo/| 文件夹，存放校名和校徽图片，示例可从主文件所在目录或其上一级目录读取。
 \end{itemize}
 
-如果论文目录下没有这些文件的话，请从本模板根目录复制一份。
+如果主文件所在目录缺少类文件或所需的参考文献样式，请从模板根目录复制。
 
 \section{开始写作}
 
 最方便的开始方法，莫过于修改现有的文稿。因此推荐直接修改本文档：
 \begin{itemize}
-  \item \verb|bachelor.tex| 或 \verb|master.tex| 主文件，定义了文档包含的内容。建议删除并只保留其中一个主文件；
+  \item \verb|bachelor.tex|、\verb|master.tex| 和 \verb|master-SZ.tex| 分别是本科、学硕和专硕的主文件，定义文档包含的内容。
   \item \verb|global.tex| 里面定义文档的信息，导入一些宏包，并设置全局使用的宏；
-  \item \verb|content/| 文件夹，按章节拆分的文档内容，这里；
-  \item \verb|ref/| 文件夹，内含参考文献数据库；
+  \item \verb|content/| 文件夹，存放按章节拆分的文档内容。
+  \item \verb|bib/| 文件夹，内含参考文献数据库。
 \end{itemize}
 
-修改完成后，使用 \verb|latexmk -xelatex bachelor| 进行编译。
+修改完成后，在主文件所在目录运行对应的编译命令。
+本科使用 \verb|latexmk -xelatex bachelor.tex|，学硕使用 \verb|latexmk -xelatex master.tex|，
+专硕使用 \verb|latexmk -xelatex master-SZ.tex|。
 如果需要使用图形界面的编辑器的话，请继续阅读本节内容。
 
 \subsection{使用 TeXstudio}
 \begin{enumerate}
-\item 打开主文件 \verb|bachelor.tex| 或 \verb|master.tex|；
+\item 打开对应的主文件 \verb|bachelor.tex|、\verb|master.tex| 或 \verb|master-SZ.tex|。
 \item 菜单 Options > Configure TeXstudio 对话框；
 \item 左侧选择 Build，右侧将 Default Compiler 修改为 Latexmk；
 \item 确认即可。
@@ -66,7 +67,7 @@
 \begin{enumerate}
 \item 打开论文目录；
 \item 安装 LaTeX Workshop 插件；
-\item 打开论文的主文件 \verb|bachelor.tex| 或 \verb|master.tex|，删除没有用到的主文件；
+\item 打开对应的主文件 \verb|bachelor.tex|、\verb|master.tex| 或 \verb|master-SZ.tex|。
 \item 使用 LaTeX Workshop 插件提供的编译命令编译文档。
 \end{enumerate}
 
